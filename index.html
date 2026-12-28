@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English A1 Practice • Units 4–6 Final Test</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B365D',
+              dark: '#122542',
+              light: '#294A7A',
+            },
+            teal: {
+              DEFAULT: '#2A7B7B',
+              dark: '#1F5E5E',
+              light: '#E6F2F2',
+            },
+            gold: {
+              DEFAULT: '#C49A2B',
+              light: '#FDF6E3',
+            },
+            canvas: '#F6F8FB',
+            ok: {
+              DEFAULT: '#1E824C',
+              bg: '#EAF7EE',
+            },
+            bad: {
+              DEFAULT: '#C0392B',
+              bg: '#FDECEC',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F6F8FB;
+      color: #1E293B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Smooth reveal for explanations & modals */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+    /* Custom scrollbar for horizontal pill navigation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Evidence highlight in reading passages */
+    .evidence-mark {
+      background-color: #FDF6E3;
+      border-bottom: 2px solid #C49A2B;
+      padding: 1px 4px;
+      border-radius: 4px;
+      color: #1B365D;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    /* Custom focus rings for accessibility */
+    button:focus-visible {
+      outline: 2px solid #2A7B7B;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md border-b-4 border-gold">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <button id="btn-home" class="flex items-center gap-2.5 text-left group" title="Return to Overview">
+              <div class="w-9 h-9 rounded-full bg-white/10 border border-gold flex items-center justify-center shrink-0 group-hover:bg-white/20 transition">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">English A1 Practice <span class="text-gold">•</span> Units 4–6</h1>
+                <p class="text-[11px] sm:text-xs text-slate-200 leading-none mt-0.5">Beginner Final Test • 100 Interactive MCQs</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Compact Mobile Actions -->
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <button id="btn-sound-mobile" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-xs font-medium" title="Toggle Chime Sound" aria-label="Toggle Sound">
+              <span class="sound-icon">🔇</span>
+            </button>
+            <button onclick="openStudyTips()" class="px-2.5 py-1.5 rounded-lg bg-teal hover:bg-teal-dark text-white text-xs font-semibold transition">Tips</button>
+            <button onclick="openResultsModal()" class="px-2.5 py-1.5 rounded-lg bg-gold hover:bg-amber-600 text-navy-dark text-xs font-bold transition">Results</button>
+          </div>
+        </div>
+
+        <!-- Live Stats Bar & Desktop Buttons -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3">
+          <!-- Progress Pill -->
+          <div class="flex items-center gap-2 bg-white/10 rounded-xl px-3 py-1.5 flex-1 sm:flex-initial min-w-[175px]">
+            <div class="flex-1">
+              <div class="flex justify-between text-[11px] text-slate-200 font-medium mb-1">
+                <span id="hdr-answered">Answered: 0 / 100</span>
+                <span id="hdr-pct">0%</span>
+              </div>
+              <div class="w-full h-2 bg-navy-dark rounded-full overflow-hidden">
+                <div id="hdr-progress-bar" class="h-full bg-gold transition-all duration-300 rounded-full" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Score & Accuracy Badges -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="px-2.5 py-1.5 rounded-xl bg-ok/90 text-white text-xs font-bold whitespace-nowrap shadow-sm" id="hdr-score">Correct: 0</span>
+            <span class="px-2.5 py-1.5 rounded-xl bg-teal text-white text-xs font-bold whitespace-nowrap shadow-sm" id="hdr-accuracy">Accuracy: 0%</span>
+          </div>
+
+          <!-- Desktop Utility Buttons -->
+          <div class="hidden lg:flex items-center gap-2">
+            <button id="btn-sound-desktop" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition flex items-center gap-1" title="Toggle feedback chime sound">
+              <span class="sound-icon">🔇</span>
+              <span class="sound-label">Muted</span>
+            </button>
+            <button onclick="openStudyTips()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition border border-white/20">Study Tips</button>
+            <button onclick="openResultsModal()" class="px-3 py-1.5 rounded-xl bg-gold hover:bg-amber-500 text-navy-dark text-xs font-bold transition shadow-sm">Results Summary</button>
+            <button onclick="confirmResetAll()" class="px-3 py-1.5 rounded-xl bg-bad/90 hover:bg-bad text-white text-xs font-semibold transition">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- Welcome / Overview Banner (Shown on 'overview' view) -->
+    <section id="overview-view" class="space-y-6 animate-reveal">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-navy via-navy-light to-teal p-6 sm:p-8 text-white">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold text-xs font-bold tracking-wide uppercase mb-3">CEFR Level A1 • Beginner English</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Units 4, 5 & 6 Final Test<br class="hidden sm:inline" /> Interactive Practice Quiz</h2>
+              <p class="mt-2.5 text-slate-200 text-sm sm:text-base leading-relaxed">
+                Practice all 100 multiple-choice questions at your own pace. Get <strong class="text-white">instant answers</strong>, clear <strong class="text-white">A1 explanations</strong>, interactive <strong class="text-white">analog clocks</strong>, <strong class="text-white">audio listening</strong>, and <strong class="text-white">highlighted reading evidence</strong>.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button onclick="startPractice('all')" id="btn-cta-start" class="px-6 py-3 rounded-xl bg-gold hover:bg-amber-500 text-navy-dark font-bold text-sm sm:text-base shadow-md transition transform active:scale-95">
+                  Start Practice (100 Questions)
+                </button>
+                <button onclick="continuePractice()" id="btn-cta-continue" class="hidden px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm sm:text-base transition">
+                  Continue Where I Left Off
+                </button>
+                <button onclick="openStudyTips()" class="px-5 py-3 rounded-xl bg-teal-dark/60 hover:bg-teal-dark text-white font-semibold text-sm sm:text-base border border-white/20 transition">
+                  Open Study Tips
+                </button>
+              </div>
+            </div>
+            <!-- Mini Decorative Clock Preview -->
+            <div class="hidden md:flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 shrink-0">
+              <div id="hero-clock-preview"></div>
+              <span class="text-xs font-semibold text-gold mt-1 tracking-wide">Interactive Clocks • S5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Structure Table -->
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-bold text-navy">Examination Structure (7 Sections • 100 Marks)</h3>
+            <span class="text-xs text-slate-500 font-medium">Click any section below to start practicing it directly</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-navy font-bold border-b border-slate-200">
+                  <th class="py-3 px-4 whitespace-nowrap">Section</th>
+                  <th class="py-3 px-4">Focus Area</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Units</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Questions</th>
+                  <th class="py-3 px-4 text-center whitespace-nowrap">Marks</th>
+                  <th class="py-3 px-4 text-center whitespace-nowrap">Your Progress</th>
+                </tr>
+              </thead>
+              <tbody id="overview-table-body" class="divide-y divide-slate-200">
+                <!-- Populated by JS -->
+              </tbody>
+              <tfoot>
+                <tr class="bg-navy/5 font-bold text-navy border-t-2 border-navy/20">
+                  <td class="py-3 px-4">TOTAL</td>
+                  <td class="py-3 px-4">Complete 6-Week Summative Assessment</td>
+                  <td class="py-3 px-4">Units 4–6</td>
+                  <td class="py-3 px-4">Q1 – Q100</td>
+                  <td class="py-3 px-4 text-center">100</td>
+                  <td class="py-3 px-4 text-center" id="overview-total-progress">0 / 100</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Quick Tips Feature Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+            <div class="p-4 rounded-xl bg-canvas border border-slate-200 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-ok-bg text-ok flex items-center justify-center font-bold shrink-0">✓</div>
+              <div>
+                <h4 class="font-bold text-navy text-sm">Immediate Feedback</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Every answer shows right/wrong colors and a simple A1 explanation immediately.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-slate-200 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-teal-light text-teal flex items-center justify-center font-bold shrink-0">🔊</div>
+              <div>
+                <h4 class="font-bold text-navy text-sm">Listen Aloud (TTS)</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Click the Listen button on questions, reading passages, or Q76–Q77 pronunciation words.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-canvas border border-slate-200 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-gold-light text-gold flex items-center justify-center font-bold shrink-0">💾</div>
+              <div>
+                <h4 class="font-bold text-navy text-sm">Saved Automatically</h4>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Your progress stays saved in your browser so you can stop and return anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz View (Hidden when on overview) -->
+    <section id="quiz-view" class="hidden space-y-4">
+
+      <!-- Section Pill Navigation -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="section-nav-pills">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Mode Toggle & Section Header Bar -->
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="active-section-title" class="text-base sm:text-lg font-bold text-navy">All Questions</h2>
+              <span id="active-section-meta" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-light text-teal">Q1–Q100 • 100 Marks</span>
+            </div>
+            <p id="active-section-dir" class="text-xs sm:text-sm text-slate-600 mt-0.5">Choose the one best answer (A, B, C, or D) for each question.</p>
+          </div>
+
+          <!-- View Mode Toggle -->
+          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button id="mode-card-btn" onclick="setMode('card')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">Card Mode</button>
+              <button id="mode-list-btn" onclick="setMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">List Mode</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Clock Gallery (Shown in Section 5) -->
+      <div id="clock-gallery-banner" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navy">CLOCKS A – E <span class="text-slate-500 font-normal text-xs sm:text-sm">(Use these clocks for Questions 69–73)</span></h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" id="clock-gallery-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Missed Questions Empty State -->
+      <div id="missed-empty-state" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 text-center">
+        <div class="w-14 h-14 mx-auto rounded-full bg-ok-bg text-ok flex items-center justify-center text-2xl font-bold mb-3">🎉</div>
+        <h3 class="text-lg font-bold text-navy">No Missed Questions!</h3>
+        <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">You have no incorrect answers to review right now. Keep practicing the remaining sections!</p>
+        <button onclick="startPractice('all')" class="mt-4 px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold transition">Back to All Questions</button>
+      </div>
+
+      <!-- Card Mode Container -->
+      <div id="card-mode-container" class="hidden space-y-4">
+        <div class="flex flex-col lg:flex-row gap-4 items-start">
+          <!-- Main Card Column -->
+          <div class="w-full flex-1 space-y-4" id="single-question-stage">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Card Navigation Footer -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <button id="btn-prev-q" onclick="navigateCard(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-navy font-bold text-sm transition flex items-center gap-1.5">
+              <span>←</span> Previous
+            </button>
+            <div class="text-center">
+              <span id="card-counter" class="text-xs sm:text-sm font-bold text-navy">Question 1 of 100</span>
+              <p class="hidden sm:block text-[11px] text-slate-400">Shortcuts: <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600">A–D</kbd> answer • <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600">→</kbd> navigate</p>
+            </div>
+            <button id="btn-next-q" onclick="navigateCard(1)" class="px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-light disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm transition flex items-center gap-1.5">
+              Next <span>→</span>
+            </button>
+          </div>
+
+          <!-- Jump Palette -->
+          <div class="pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Jump to Question</span>
+              <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-ok inline-block"></span> Correct</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-bad inline-block"></span> Wrong</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Unanswered</span>
+              </div>
+            </div>
+            <div id="jump-palette" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- List Mode Container -->
+      <div id="list-mode-container" class="hidden space-y-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>Beginner English Programme • CEFR A1 • Units 4, 5 & 6 Summative Practice</p>
+      <div class="flex items-center gap-4">
+        <button onclick="openStudyTips()" class="text-teal hover:underline font-medium">Study Tips</button>
+        <button onclick="openResultsModal()" class="text-navy hover:underline font-medium">Results Summary</button>
+        <button onclick="confirmResetAll()" class="text-bad hover:underline font-medium lg:hidden">Reset Progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Study Tips Modal -->
+  <div id="study-tips-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-navy-dark/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-reveal">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between border-b-2 border-gold">
+        <div>
+          <h3 class="text-lg font-bold">Quick A1 Study Tips & Reference</h3>
+          <p class="text-xs text-slate-200">Review the key grammar, time, and pronunciation rules for Units 4–6.</p>
+        </div>
+        <button onclick="closeModal('study-tips-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg font-bold transition" aria-label="Close">×</button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <!-- Card 1 -->
+        <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+          <h4 class="font-bold text-navy flex items-center gap-2 mb-2"><span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center">1</span> Possessive Adjectives & ’s</h4>
+          <ul class="space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>I → My</strong> &nbsp;|&nbsp; <strong>You → Your</strong> &nbsp;|&nbsp; <strong>We → Our</strong></li>
+            <li><strong>He → His</strong> &nbsp;|&nbsp; <strong>She → Her</strong> &nbsp;|&nbsp; <strong>They → Their</strong></li>
+            <li>Add <strong>’s</strong> to a name or singular noun to show possession: <em>Fatima’s hospital</em>, <em>my brother’s job</em>.</li>
+            <li>Careful: <em>They’re</em> = They are &nbsp;vs.&nbsp; <em>Their</em> = possessive.</li>
+          </ul>
+        </div>
+        <!-- Card 2 -->
+        <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+          <h4 class="font-bold text-navy flex items-center gap-2 mb-2"><span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center">2</span> have vs has &nbsp;&&nbsp; a vs an</h4>
+          <ul class="space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>I / you / we / they</strong> → <strong>have</strong> (<em>We have three sons.</em>)</li>
+            <li><strong>he / she / it</strong> → <strong>has</strong> (<em>She has a good job.</em> Never “haves”!)</li>
+            <li>Use <strong>a</strong> before consonant sounds: <em>a waiter, a small hotel</em>.</li>
+            <li>Use <strong>an</strong> before vowel sounds (a, e, i, o, u): <em>an engineer, an Italian restaurant, an accountant</em>.</li>
+            <li>Word order: <strong>a/an + adjective + noun</strong> (<em>a small hotel</em>).</li>
+          </ul>
+        </div>
+        <!-- Card 3 -->
+        <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+          <h4 class="font-bold text-navy flex items-center gap-2 mb-2"><span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center">3</span> Present Simple & do/does</h4>
+          <ul class="space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>I / you / we / they:</strong> base verb (<em>like, speak</em>), negative <strong>don’t</strong>, question <strong>Do ...?</strong></li>
+            <li><strong>he / she / it:</strong> verb + <strong>-s / -es</strong> (<em>gets, lives, goes</em>), negative <strong>doesn’t</strong>, question <strong>Does ...?</strong></li>
+            <li>No action verb? Use <strong>am / is / are</strong> (<em>Is Cathy a student? I am from Scotland.</em>).</li>
+            <li>Short answer: <em>Do you like coffee? — Yes, I do.</em></li>
+          </ul>
+        </div>
+        <!-- Card 4 -->
+        <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+          <h4 class="font-bold text-navy flex items-center gap-2 mb-2"><span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center">4</span> Frequency Adverbs & in/at/on</h4>
+          <ul class="space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>always</strong> (100%) &nbsp;|&nbsp; <strong>sometimes</strong> (50%) &nbsp;|&nbsp; <strong>never</strong> (0%)</li>
+            <li>Position: <strong>BEFORE</strong> the main verb: <em>She sometimes cooks dinner.</em></li>
+            <li><strong>at</strong> + clock times: <em>at seven o’clock, at 7.00</em></li>
+            <li><strong>on</strong> + days: <em>on Mondays, on Friday afternoon</em></li>
+            <li><strong>in</strong> + parts of the day: <em>in the morning/afternoon/evening</em> (but: <em>at night</em>)</li>
+          </ul>
+        </div>
+        <!-- Card 5 -->
+        <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+          <h4 class="font-bold text-navy flex items-center gap-2 mb-2"><span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center">5</span> Telling the Time</h4>
+          <ul class="space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>Short navy hand</strong> = hour &nbsp;|&nbsp; <strong>Long teal hand</strong> = minutes</li>
+            <li><strong>:00</strong> (pointing to 12) → <em>two o’clock</em> (2:00)</li>
+            <li><strong>:15</strong> (pointing to 3) → <em>ten fifteen / quarter past ten</em> (10:15)</li>
+            <li><strong>:30</strong> (pointing to 6) → <em>two thirty / half past two</em> (2:30)</li>
+            <li><strong>:45</strong> (pointing to 9) → <em>nine forty-five / quarter to ten</em> (9:45)</li>
+          </ul>
+        </div>
+        <!-- Card 6 -->
+        <div class="p-4 rounded-xl bg-canvas border border-slate-200">
+          <h4 class="font-bold text-navy flex items-center gap-2 mb-2"><span class="w-6 h-6 rounded-full bg-teal text-white text-xs flex items-center justify-center">6</span> Final -s Pronunciation (/s/ vs /z/)</h4>
+          <ul class="space-y-1 text-slate-700 text-xs sm:text-sm">
+            <li><strong>/s/</strong> after voiceless sounds (<strong>/p/, /t/, /k/, /f/</strong>):<br /><em>works, gets, cooks, eats</em> (sharp “s” hiss)</li>
+            <li><strong>/z/</strong> after voiced sounds (<strong>/n/, /m/, /l/, /v/, vowels</strong>):<br /><em>lives, goes, plays, phones</em> (buzzing “z” sound)</li>
+            <li class="pt-1 text-slate-500">Tip: Click <strong>Listen</strong> next to each option in Q76–Q77 to hear the difference!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex justify-end">
+        <button onclick="closeModal('study-tips-modal')" class="px-5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold transition">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Summary Modal -->
+  <div id="results-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-navy-dark/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-reveal">
+      <div class="bg-navy text-white px-5 py-4 flex items-center justify-between border-b-2 border-gold">
+        <div>
+          <h3 class="text-lg font-bold">Results Summary</h3>
+          <p class="text-xs text-slate-200">Scores by Section (S1–S7) & Total out of 100</p>
+        </div>
+        <button onclick="closeModal('results-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg font-bold transition" aria-label="Close">×</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Top KPI Cards -->
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 sm:p-4 rounded-xl bg-canvas border border-slate-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-navy" id="res-total-score">0<span class="text-sm sm:text-base font-semibold text-slate-400"> / 100</span></div>
+            <div class="text-xs text-slate-500 font-medium mt-1">Total Score</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-xl bg-ok-bg border border-ok/20">
+            <div class="text-2xl sm:text-3xl font-extrabold text-ok" id="res-accuracy">0%</div>
+            <div class="text-xs text-slate-600 font-medium mt-1">Accuracy</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-xl bg-teal-light border border-teal/20">
+            <div class="text-2xl sm:text-3xl font-extrabold text-teal" id="res-answered">0<span class="text-sm sm:text-base font-semibold text-teal/70"> / 100</span></div>
+            <div class="text-xs text-slate-600 font-medium mt-1">Answered</div>
+          </div>
+        </div>
+
+        <!-- Encouraging Message -->
+        <div id="res-message-box" class="p-4 rounded-xl bg-gold-light border border-gold/40 text-navy text-sm font-medium">
+          Start answering questions to see your CEFR A1 feedback here!
+        </div>
+
+        <!-- Section-by-Section Breakdown -->
+        <div>
+          <h4 class="font-bold text-navy text-sm mb-3">Section-by-Section Breakdown</h4>
+          <div id="res-sections-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-bad-bg hover:bg-bad hover:text-white text-bad text-xs sm:text-sm font-bold transition border border-bad/20">
+          Reset All Progress
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-res-retry-missed" onclick="retryMissedFromModal()" class="px-4 py-2 rounded-xl bg-teal hover:bg-teal-dark text-white text-xs sm:text-sm font-bold transition">
+            Retry Missed Questions
+          </button>
+          <button onclick="closeModal('results-modal')" class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (Never use alert/confirm!) -->
+  <div id="confirm-reset-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 animate-reveal">
+      <div class="w-12 h-12 rounded-full bg-bad-bg text-bad flex items-center justify-center text-xl font-bold mb-3">!</div>
+      <h3 class="text-lg font-bold text-navy">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">This will clear all of your saved answers and reset your score back to 0 / 100. Are you sure?</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button onclick="closeModal('confirm-reset-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-semibold text-sm transition">Cancel</button>
+        <button onclick="executeResetAll()" class="px-4 py-2 rounded-xl bg-bad hover:bg-red-700 text-white font-bold text-sm transition">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+     * DATA: SECTIONS, PASSAGES, CLOCKS, AND ALL 100 QUESTIONS
+     * ============================================================ */
+    const STORAGE_KEY = 'english_a1_u46_practice_v1';
+
+    const SECTIONS = [
+      {
+        id: 1,
+        short: 'S1',
+        title: 'Section 1: Grammar — Possessives, have/has, a/an & Adjective + Noun',
+        shortTitle: 'Possessives & a/an',
+        units: 'Units 4–5',
+        range: 'Q1–Q18',
+        marks: 18,
+        directions: 'Choose the best word or phrase (A, B, C, or D) to complete each sentence.'
+      },
+      {
+        id: 2,
+        short: 'S2',
+        title: 'Section 2: Grammar — Present Simple, Auxiliaries, Frequency & Prepositions',
+        shortTitle: 'Present Simple',
+        units: 'Units 5–6',
+        range: 'Q19–Q40',
+        marks: 22,
+        directions: 'Choose the correct verb form, auxiliary (do/does/am/is/are), adverb, or preposition (in/at/on).'
+      },
+      {
+        id: 3,
+        short: 'S3',
+        title: 'Section 3: Vocabulary — Family, Food, Sports, Jobs & Daily Routines',
+        shortTitle: 'Vocabulary',
+        units: 'Units 4–6',
+        range: 'Q41–Q58',
+        marks: 18,
+        directions: 'Choose the best word or phrase to complete each sentence or answer each question.'
+      },
+      {
+        id: 4,
+        short: 'S4',
+        title: 'Section 4: Countries, Nationalities, Languages & Origin Phrases',
+        shortTitle: 'Countries & Languages',
+        units: 'Unit 5',
+        range: 'Q59–Q68',
+        marks: 10,
+        directions: 'Choose the correct nationality, language, or adjective to complete each sentence.'
+      },
+      {
+        id: 5,
+        short: 'S5',
+        title: 'Section 5: Everyday English — Time, Days, Numbers, Spelling & Pronunciation',
+        shortTitle: 'Everyday English & Clocks',
+        units: 'Units 4–6',
+        range: 'Q69–Q82',
+        marks: 14,
+        directions: 'Look at Clocks A–E for Questions 69–73. Then choose the best answer for Questions 74–82.'
+      },
+      {
+        id: 6,
+        short: 'S6',
+        title: 'Section 6: Sentence Structure & Writing Micro-Skills',
+        shortTitle: 'Sentence Structure',
+        units: 'Units 4–6',
+        range: 'Q83–Q88',
+        marks: 6,
+        directions: 'Choose the sentence with the correct word order, grammar, capital letters, and punctuation.'
+      },
+      {
+        id: 7,
+        short: 'S7',
+        title: 'Section 7: Reading Comprehension (Passages A–D)',
+        shortTitle: 'Reading Passages',
+        units: 'Units 4–5',
+        range: 'Q89–Q100',
+        marks: 12,
+        directions: 'Read each text carefully. Then choose the best answer (A, B, C, or D) for the three questions below it.'
+      }
+    ];
+
+    const CLOCKS = {
+      A: { label: 'Clock A • Q69', qId: 69, hourAngle: 60, minAngle: 0 },
+      B: { label: 'Clock B • Q70', qId: 70, hourAngle: 75, minAngle: 180 },
+      C: { label: 'Clock C • Q71', qId: 71, hourAngle: 292.5, minAngle: 270 },
+      D: { label: 'Clock D • Q72', qId: 72, hourAngle: 307.5, minAngle: 90 },
+      E: { label: 'Clock E • Q73', qId: 73, hourAngle: 97.5, minAngle: 90 }
+    };
+
+    const PASSAGES = {
+      A: {
+        title: 'PASSAGE A — FATIMA AL ZAMIL',
+        meta: 'Unit 4 • Questions 89–91',
+        paragraphs: [
+          'This is Fatima Al Zamil. She’s married, and this is her family. Their house is in London. She’s a doctor. Fatima’s hospital is in the centre of town.',
+          'Adel is Fatima’s husband. He’s a bank manager. Adel’s office is in the centre of town, too.',
+          '‘Our children are Rasha and Talal. Rasha is 15. She’s at Camden High School. Talal is 19. He’s at the University of Westminster. We’re all happy in London.’'
+        ]
+      },
+      B: {
+        title: 'PASSAGE B — THE GALWAY HOTEL FAMILY',
+        meta: 'Unit 4 • Questions 92–94',
+        paragraphs: [
+          '‘We’re from Ireland. I have a small hotel in the town of Galway. My wife’s name is Shona, and she has a job in town. She’s a nurse. We have three sons, Paul, Donny, and Conor. We have an apartment in the hotel. Our sons Paul and Donny are students at the National University of Ireland, here in Galway. Our son Conor is only 13. He’s still at school. My sister, Annie, and her husband, Jim, have a big house in London. They have two children, a son and a daughter. Jim has a very good job.’'
+        ]
+      },
+      C: {
+        title: 'PASSAGE C — MY FRIEND ANTONIA',
+        meta: 'Unit 4 • Questions 95–97',
+        paragraphs: [
+          'a  My best friend’s name is Antonia – Toni for short. She’s very clever, and she’s really funny. She’s 18, and she’s a student at university in London. She has a lot of friends and a great flatmate. Her name is Valerie, she’s 19 and she’s also at university.',
+          'b  Toni is from the north of England. Her parents have a house in a village near Manchester. Her father is an accountant, and her mother has a part-time job in a bank.',
+          'c  She has a brother and a sister. Their names are Mark and Alison. Mark is 16 and Alison is 14. They’re both at school.',
+          'd  Toni has a lot of clothes. Her favourite designer is Anna Sui, and her favourite shop is Topshop. She likes shopping. She and Alison like shopping a lot. She also likes football. She and her brother, Mark, are big Manchester United fans. When we’re together, we have a really good time.'
+        ]
+      },
+      D: {
+        title: 'PASSAGE D — COLIN BRODIE FROM DUNDEE',
+        meta: 'Unit 5 • Questions 98–100',
+        paragraphs: [
+          '‘Hello! My name’s Colin Brodie. I come from Dundee in Scotland, but now I live and work in London. I have a very small flat near the centre. I live there with two friends. I’m a waiter, and I’m also a student. I work part-time in an Italian restaurant. I eat Italian food, and I drink Italian coffee after dinner. I speak two languages – Spanish and French – but I don’t speak Italian. And I don’t play sports. I want to be an engineer.’'
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      // SECTION 1 (Q1-Q18)
+      { id: 1, s: 1, skill: 'Possessive Adjectives', q: 'Hello! _____ name is Sara. I am a student.', opts: ['Our', 'Her', 'Your', 'My'], ans: 3, exp: 'Use "My" when talking about yourself ("I am a student").' },
+      { id: 2, s: 1, skill: 'Possessive Adjectives', q: 'This is my brother. _____ name is Adel.', opts: ['Her', 'My', 'Their', 'His'], ans: 3, exp: '"Brother" is male (he), so the possessive adjective is "His".' },
+      { id: 3, s: 1, skill: 'Possessive Adjectives', q: 'That is Fatima. _____ hospital is in the centre of town.', opts: ['Your', 'His', 'Her', 'Our'], ans: 2, exp: '"Fatima" is female (she), so use "Her".' },
+      { id: 4, s: 1, skill: 'Possessive Adjectives', q: 'We live in Galway. _____ house is near the university.', opts: ['Our', 'Their', 'His', 'My'], ans: 0, exp: 'Use "Our" when talking about "we".' },
+      { id: 5, s: 1, skill: 'Possessive Adjectives', q: 'Mark and Alison are at school. _____ parents live in a village.', opts: ['Our', 'His', 'Her', 'Their'], ans: 3, exp: '"Mark and Alison" are two people (they), so use "Their".' },
+      { id: 6, s: 1, skill: "Possessive 's", q: 'Adel is _____ husband. They live in London.', opts: ["Fatima's", 'Fatimas', 'Fatima', 'Fatima is'], ans: 0, exp: "Add an apostrophe + s ('s) to a name to show possession (the husband of Fatima)." },
+      { id: 7, s: 1, skill: "Possessive 's", q: 'What is your _____ job? Is he a doctor?', opts: ['brothers', 'brother is', "brother's", 'brother'], ans: 2, exp: 'Use "\'s" after a singular noun to show possession (the job of your brother).' },
+      { id: 8, s: 1, skill: "Possessive 's", q: '_____ office is in the centre of town.', opts: ['Adel', 'Adel is', "Adel's", "Adels'"], ans: 2, exp: 'Use "Adel\'s" to show the office belongs to Adel (one person).' },
+      { id: 9, s: 1, skill: 'have / has', q: 'I _____ a small hotel in Ireland.', opts: ['have', 'am', 'is', 'has'], ans: 0, exp: 'Use "have" with I / you / we / they to show possession.' },
+      { id: 10, s: 1, skill: 'have / has', q: 'She _____ a good job in a bank.', opts: ['are', 'has', 'is', 'have'], ans: 1, exp: 'Use "has" with he / she / it to show possession.' },
+      { id: 11, s: 1, skill: 'have / has', q: 'We _____ three sons and one daughter.', opts: ['have', 'does', 'has', 'are'], ans: 0, exp: 'Use "have" with "we".' },
+      { id: 12, s: 1, skill: 'have / has', q: 'My sister Annie and her husband _____ a big house in London.', opts: ['have', 'has', 'having', 'is'], ans: 0, exp: '"My sister Annie and her husband" = they (plural), so use "have".' },
+      { id: 13, s: 1, skill: 'a / an', q: 'Colin works part-time as _____ waiter.', opts: ['an', 'a', 'are', 'the'], ans: 1, exp: 'Use "a" before a singular job noun starting with a consonant sound ("waiter").' },
+      { id: 14, s: 1, skill: 'a / an', q: 'He wants to be _____ engineer after university.', opts: ['a', 'an', 'two', 'very'], ans: 1, exp: 'Use "an" before a word starting with a vowel sound ("engineer" starts with /e/).' },
+      { id: 15, s: 1, skill: 'a / an', q: 'They eat dinner in _____ Italian restaurant.', opts: ['an', 'is', 'are', 'a'], ans: 0, exp: '"Italian" starts with a vowel sound (/ɪ/), so use "an" before "Italian restaurant".' },
+      { id: 16, s: 1, skill: 'a / an', q: 'Her father is _____ accountant in Manchester.', opts: ['she', 'a', 'some', 'an'], ans: 3, exp: '"accountant" starts with a vowel sound (/ə/), so use "an".' },
+      { id: 17, s: 1, skill: 'Adjective + Noun', q: 'Choose the correct phrase:', opts: ['small a hotel', 'a small hotel', 'hotel a small', 'a hotel small'], ans: 1, exp: 'English word order is: article (a/an) + adjective (small) + noun (hotel).' },
+      { id: 18, s: 1, skill: 'Adjective + Noun', q: 'Look at that shop! It sells _____ oranges.', opts: ['Spain', 'a Spanish', 'an Spanish', 'Spanish'], ans: 3, exp: 'Use the nationality adjective "Spanish" before the noun. Do not use "a" or "an" because "oranges" is plural.' },
+
+      // SECTION 2 (Q19-Q40)
+      { id: 19, s: 2, skill: 'Present Simple', q: "I _____ ice-cream, but I don't like tennis.", opts: ['likes', 'am like', 'like', 'liking'], ans: 2, exp: 'Present Simple positive with "I" uses the base verb ("like").' },
+      { id: 20, s: 2, skill: 'Present Simple Negative', q: 'I _____ play football on weekdays.', opts: ["doesn't", "don't", 'not', "isn't"], ans: 1, exp: 'Present Simple negative with "I" uses "don\'t" + base verb.' },
+      { id: 21, s: 2, skill: 'Auxiliaries (do/does)', q: '_____ you live in Dundee or in London?', opts: ['Are', 'Do', 'Does', 'Is'], ans: 1, exp: 'Present Simple questions with "you" + a main verb ("live") use "Do".' },
+      { id: 22, s: 2, skill: 'Auxiliaries (do/does)', q: 'Where _____ you work?', opts: ['do', 'is', 'does', 'are'], ans: 0, exp: 'In Wh-questions with "you" and a main verb ("work"), use "do".' },
+      { id: 23, s: 2, skill: 'Present Simple', q: 'In Portugal, they _____ Portuguese.', opts: ['are speak', 'speaks', 'speaking', 'speak'], ans: 3, exp: 'With "they", use the base verb without -s ("speak").' },
+      { id: 24, s: 2, skill: 'Short Answers', q: 'Do you like coffee? — Yes, I _____.', opts: ['do', 'am', 'like', 'does'], ans: 0, exp: 'Short answers to "Do you...?" questions are "Yes, I do." / "No, I don\'t."' },
+      { id: 25, s: 2, skill: 'Present Simple Negative', q: 'My friends _____ eat in restaurants. They cook at home.', opts: ["aren't", "doesn't", "don't", 'not'], ans: 2, exp: '"My friends" is plural (they), so use "don\'t" + base verb.' },
+      { id: 26, s: 2, skill: 'Present Simple (he/she/it)', q: 'He _____ up at 6.00 every morning.', opts: ['getting', 'get', 'gets', 'is get'], ans: 2, exp: 'With he / she / it in the Present Simple, add -s to the verb ("gets").' },
+      { id: 27, s: 2, skill: 'Present Simple (he/she/it)', q: 'She _____ in a small house near the city centre.', opts: ['is live', 'lives', 'live', 'living'], ans: 1, exp: 'Add -s to "live" after "She" ("lives").' },
+      { id: 28, s: 2, skill: 'Present Simple (he/she/it)', q: 'George _____ lunch in his office every day.', opts: ['have', 'haves', 'is have', 'has'], ans: 3, exp: 'The he / she / it form of "have" is irregular: "has" (never "haves").' },
+      { id: 29, s: 2, skill: 'Present Simple (he/she/it)', q: 'Cathy _____ to work by bus on Mondays.', opts: ['gos', 'go', 'is go', 'goes'], ans: 3, exp: 'Verbs ending in -o add -es with he / she / it ("goes").' },
+      { id: 30, s: 2, skill: 'Present Simple Negative', q: 'He _____ watch TV in the morning.', opts: ["doesn't", "isn't", "don't", 'not'], ans: 0, exp: 'Present Simple negative with he / she / it uses "doesn\'t" + base verb.' },
+      { id: 31, s: 2, skill: 'Auxiliaries (do/does)', q: 'What time _____ your father get up?', opts: ['does', 'do', 'is', 'has'], ans: 0, exp: '"your father" = he, so use the auxiliary "does" with the base verb "get up".' },
+      { id: 32, s: 2, skill: 'Verb "be"', q: '_____ Cathy a student at university?', opts: ['Does', 'Do', 'Is', 'Are'], ans: 2, exp: 'There is no action verb here, so use the verb "be": "Is" for Cathy (she).' },
+      { id: 33, s: 2, skill: 'Verb "be"', q: 'I _____ from Scotland, but I live in London now.', opts: ['am', 'are', 'is', 'do'], ans: 0, exp: 'Always use "am" with "I" before "from + place".' },
+      { id: 34, s: 2, skill: 'Auxiliaries (do/does)', q: '_____ your parents live in Manchester?', opts: ['Does', 'Is', 'Do', 'Are'], ans: 2, exp: '"your parents" is plural (they) and "live" is a main verb, so use "Do".' },
+      { id: 35, s: 2, skill: 'Frequency Adverbs', q: 'He works late every single day. He _____ works late.', opts: ["don't", 'always', 'sometimes', 'never'], ans: 1, exp: '"every single day" means 100% of the time = "always".' },
+      { id: 36, s: 2, skill: 'Frequency Adverbs', q: 'He hates going out, so he _____ goes to restaurants.', opts: ['always', 'very', 'sometimes', 'never'], ans: 3, exp: 'Because he hates going out, he goes 0% of the time = "never".' },
+      { id: 37, s: 2, skill: 'Frequency Word Order', q: 'Choose the sentence with the correct word order:', opts: ['She cooks sometimes dinner.', 'Sometimes dinner cooks she.', "She cooks dinner sometimes doesn't.", 'She sometimes cooks dinner.'], ans: 3, exp: 'Adverbs of frequency (always, sometimes, never) go BEFORE the main verb ("sometimes cooks").' },
+      { id: 38, s: 2, skill: 'Prepositions (in/at/on)', q: "I get up _____ seven o'clock every morning.", opts: ['in', 'at', 'on', 'to'], ans: 1, exp: 'Use "at" for exact clock times (at seven o\'clock, at 6.30).' },
+      { id: 39, s: 2, skill: 'Prepositions (in/at/on)', q: 'We play football _____ Friday afternoon.', opts: ['on', 'from', 'in', 'at'], ans: 0, exp: 'Use "on" for days of the week and specific parts of a day (on Friday, on Friday afternoon).' },
+      { id: 40, s: 2, skill: 'Prepositions (in/at/on)', q: 'My brother drinks coffee _____ the morning.', opts: ['at', 'in', 'on', 'for'], ans: 1, exp: 'Use "in" for parts of the day: in the morning, in the afternoon, in the evening (note: "at night").' },
+
+      // SECTION 3 (Q41-Q58)
+      { id: 41, s: 3, skill: 'Family Vocabulary', q: 'My mother and father are my _____.', opts: ['wives', 'brothers', 'children', 'parents'], ans: 3, exp: '"Parents" means your mother and father together.' },
+      { id: 42, s: 3, skill: 'Family Vocabulary', q: 'Shona is married to the hotel owner. She is his _____.', opts: ['sister', 'husband', 'daughter', 'wife'], ans: 3, exp: 'A married woman is her husband\'s "wife".' },
+      { id: 43, s: 3, skill: 'Family Vocabulary', q: "Paul, Donny, and Conor are Shona's three _____.", opts: ['wives', 'sons', 'daughters', 'mothers'], ans: 1, exp: 'Paul, Donny, and Conor are boys/men, so they are her "sons".' },
+      { id: 44, s: 3, skill: 'Jobs Vocabulary', q: 'A _____ brings food and drinks to people in a restaurant.', opts: ['accountant', 'police officer', 'nurse', 'waiter'], ans: 3, exp: 'A "waiter" serves food and drinks to guests in a restaurant.' },
+      { id: 45, s: 3, skill: 'Sports Vocabulary', q: 'My dad loves Chelsea Football Club. He is a big Chelsea _____.', opts: ['village', 'fan', 'bag', 'house'], ans: 1, exp: 'A "fan" is someone who loves and supports a sports team.' },
+      { id: 46, s: 3, skill: 'Places Vocabulary', q: 'Which word is a place to live?', opts: ['bus', 'computer', 'apartment', 'dictionary'], ans: 2, exp: 'An "apartment" (flat) is a home where people live.' },
+      { id: 47, s: 3, skill: 'Food & Drink', q: 'Which of these is a DRINK?', opts: ['orange juice', 'burger', 'pizza', 'skiing'], ans: 0, exp: '"Orange juice" is a drink. Burger and pizza are food; skiing is a sport.' },
+      { id: 48, s: 3, skill: 'Sports Vocabulary', q: 'Which of these is a SPORT?', opts: ['swimming', 'milk', 'ice-cream', 'cola'], ans: 0, exp: '"Swimming" is a sport. Milk and cola are drinks; ice-cream is food.' },
+      { id: 49, s: 3, skill: 'Adjectives', q: 'This pizza is wonderful! It is _____.', opts: ['small', 'delicious', 'sad', 'awful'], ans: 1, exp: '"Delicious" means food tastes wonderful / very good.' },
+      { id: 50, s: 3, skill: 'Adjectives', q: 'Choose the NEGATIVE adjective:', opts: ['great', 'fantastic', 'awful', 'exciting'], ans: 2, exp: '"Awful" means very bad (negative). Great, fantastic, and exciting are positive.' },
+      { id: 51, s: 3, skill: 'Collocations', q: "Which verb goes with 'Arabic'?", opts: ['speak', 'live', 'drink', 'play'], ans: 0, exp: 'We use the verb "speak" with languages (speak Arabic, speak English).' },
+      { id: 52, s: 3, skill: 'Collocations', q: "Which phrase goes correctly with 'come'?", opts: ['come coffee', 'come a bank', 'come sports', 'come from Japan'], ans: 3, exp: 'Use "come from" + country or city to say where you are from.' },
+      { id: 53, s: 3, skill: 'Daily Routines', q: 'Every morning I have a _____ before breakfast.', opts: ['TV', 'dinner', 'shower', 'radio'], ans: 2, exp: 'Common daily routine phrase: "have a shower".' },
+      { id: 54, s: 3, skill: 'Daily Routines', q: 'I never go to bed late. I always get up _____.', opts: ['shopping', 'dinner', 'coffee', 'early'], ans: 3, exp: '"Get up early" is the natural opposite of going to bed late.' },
+      { id: 55, s: 3, skill: 'Daily Routines', q: 'In the evening, Cathy listens to _____.', opts: ['TV', 'a shower', 'the radio', 'computer games'], ans: 2, exp: 'Common phrase: "listen to the radio" (we watch TV, have a shower, and play computer games).' },
+      { id: 56, s: 3, skill: 'Free-Time Activities', q: 'My brother loves technology. He often plays _____.', opts: ['at home', 'dinner', 'early', 'computer games'], ans: 3, exp: 'Common phrase: "play computer games".' },
+      { id: 57, s: 3, skill: 'Free-Time Activities', q: 'On Saturday morning, I go _____ with my sister.', opts: ['shopping', 'office', 'home', 'dinner'], ans: 0, exp: '"go shopping" is the standard weekend free-time phrase taught in Unit 6. ("go home" is also grammatically possible, though here "shopping" best fits a Saturday morning activity.)' },
+      { id: 58, s: 3, skill: 'Free-Time Activities', q: "We don't go out on Sunday. We stay _____ and cook dinner.", opts: ['the radio', 'to bed late', 'in an office', 'at home'], ans: 3, exp: 'Common phrase: "stay at home" (opposite of "go out").' },
+
+      // SECTION 4 (Q59-Q68)
+      { id: 59, s: 4, skill: 'Nationalities', q: 'He is from Saudi Arabia. He is _____.', opts: ['Saudi Arabia', 'Saudish', 'Saudi Arabian', 'Saudese'], ans: 2, exp: 'The nationality adjective from "Saudi Arabia" is "Saudi Arabian" (also commonly "Saudi").' },
+      { id: 60, s: 4, skill: 'Nationalities', q: 'She comes from Japan. She is _____.', opts: ['Japan', 'Japanese', 'Portuguese', 'Chinese'], ans: 1, exp: 'A person from Japan is "Japanese".' },
+      { id: 61, s: 4, skill: 'Nationalities', q: 'They are from the United States. They are _____.', opts: ['American', 'English', 'United', 'Mexican'], ans: 0, exp: 'People from the United States are "American".' },
+      { id: 62, s: 4, skill: 'Nationalities', q: 'This bag is from Malaysia. It is a _____ bag.', opts: ['Malaysian', 'Malaysia', 'Italian', 'Mexican'], ans: 0, exp: 'Use the nationality adjective "Malaysian" before the noun "bag".' },
+      { id: 63, s: 4, skill: 'Languages', q: 'In Mexico, people speak _____.', opts: ['French', 'Spanish', 'Portuguese', 'Mexican'], ans: 1, exp: 'People in Mexico speak "Spanish" (not "Mexican").' },
+      { id: 64, s: 4, skill: 'Languages', q: 'In Libya, people speak _____.', opts: ['Russian', 'Turkish', 'Arabic', 'Italian'], ans: 2, exp: 'The official language spoken in Libya is "Arabic".' },
+      { id: 65, s: 4, skill: 'Languages', q: 'People in Russia speak _____.', opts: ['Japanese', 'French', 'Russian', 'German'], ans: 2, exp: 'People in Russia speak "Russian".' },
+      { id: 66, s: 4, skill: 'Languages', q: 'In Turkey, the main language is _____.', opts: ['Italian', 'Turkish', 'English', 'Arabic'], ans: 1, exp: 'The main language spoken in Turkey is "Turkish".' },
+      { id: 67, s: 4, skill: 'Origin Adjectives', q: "BMW is from Germany. It's a _____ car.", opts: ['Germany', 'German', 'Japanese', 'French'], ans: 1, exp: 'Use the adjective "German" (not the country name "Germany") before the noun "car".' },
+      { id: 68, s: 4, skill: 'Origin Adjectives', q: "Perrier comes from France. It's _____ water.", opts: ['France', 'Moroccan', 'Brazilian', 'French'], ans: 3, exp: 'Use the adjective "French" before the noun "water".' },
+
+      // SECTION 5 (Q69-Q82)
+      { id: 69, s: 5, clock: 'A', skill: 'Telling the Time', q: 'Look at Clock A. What time is it?', opts: ["It's three o'clock.", "It's twelve o'clock.", "It's two o'clock.", "It's two thirty."], ans: 2, exp: 'The short (hour) hand points to 2 and the long (minute) hand points straight up to 12 = 2:00 ("two o\'clock").' },
+      { id: 70, s: 5, clock: 'B', skill: 'Telling the Time', q: 'Look at Clock B. What time is it?', opts: ["It's three thirty.", "It's two fifteen.", "It's six ten.", "It's two thirty."], ans: 3, exp: 'The hour hand is halfway between 2 and 3, and the minute hand points to 6 (30 minutes) = 2:30 ("two thirty" / "half past two").' },
+      { id: 71, s: 5, clock: 'C', skill: 'Telling the Time', q: 'Look at Clock C. What time is it?', opts: ["It's nine fifteen.", "It's eight forty-five.", "It's nine forty-five.", "It's ten forty-five."], ans: 2, exp: 'The hour hand is close to 10 (still inside the 9 o\'clock hour) and the minute hand points to 9 (45 minutes) = 9:45 ("nine forty-five" / "quarter to ten").' },
+      { id: 72, s: 5, clock: 'D', skill: 'Telling the Time', q: 'Look at Clock D. What time is it?', opts: ["It's three fifty.", "It's ten fifteen.", "It's eleven fifteen.", "It's ten forty-five."], ans: 1, exp: 'The hour hand is just past 10 and the minute hand points to 3 (15 minutes) = 10:15 ("ten fifteen" / "quarter past ten").' },
+      { id: 73, s: 5, clock: 'E', skill: 'Telling the Time', q: 'Look at Clock E. What time is it?', opts: ["It's three forty-five.", "It's three thirty.", "It's three fifteen.", "It's two fifteen."], ans: 2, exp: 'The hour hand is just past 3 and the minute hand points to 3 (15 minutes) = 3:15 ("three fifteen" / "quarter past three").' },
+      { id: 74, s: 5, skill: 'Days of the Week', q: 'What day comes after Tuesday?', opts: ['Wednesday', 'Monday', 'Thursday', 'Sunday'], ans: 0, exp: 'Order of days: Monday → Tuesday → Wednesday → Thursday → Friday → Saturday → Sunday.' },
+      { id: 75, s: 5, skill: 'Days of the Week', q: 'Which day comes right before Sunday?', opts: ['Friday', 'Monday', 'Thursday', 'Saturday'], ans: 3, exp: 'Saturday comes immediately before Sunday.' },
+      { id: 76, s: 5, pronounceOpts: true, skill: 'Pronunciation: Final -s', q: "In which word is the final '-s' pronounced /s/ (like in 'works')?", opts: ['goes', 'plays', 'lives', 'gets'], ans: 3, exp: 'Final -s sounds like /s/ after voiceless consonant sounds (/t/, /k/, /p/, /f/), like in "gets". In "goes", "plays", and "lives", it sounds like /z/.' },
+      { id: 77, s: 5, pronounceOpts: true, skill: 'Pronunciation: Final -s', q: "In which word is the final '-s' pronounced /z/ (like in 'lives')?", opts: ['cooks', 'phones', 'eats', 'gets'], ans: 1, exp: 'Final -s sounds like /z/ after voiced sounds (/n/, /m/, /l/, /v/, and vowels), like in "phones". In "cooks", "eats", and "gets", it sounds like /s/.' },
+      { id: 78, s: 5, skill: 'Numbers & Spelling', q: 'How do you write the number 40 in words?', opts: ['fourteen', 'forty', 'fourty', 'fifty'], ans: 1, exp: '40 is spelled "forty" (no "u"!). "Fourteen" is 14, and "fourty" is a common misspelling.' },
+      { id: 79, s: 5, skill: 'Everyday Phrases', q: "Customer: 'Excuse me. _____ is this coffee?' — Waiter: 'It's £2.50.'", opts: ['What time', 'How many', 'How much', 'Where'], ans: 2, exp: 'Use "How much...?" to ask about the price of something.' },
+      { id: 80, s: 5, skill: "They're / Their / There", q: 'Mark and Alison are 16 and 14. _____ both at school.', opts: ['His', "They're", 'There', 'Their'], ans: 1, exp: '"They\'re" means "They are" (subject + verb). "Their" shows possession, and "There" refers to a place.' },
+      { id: 81, s: 5, skill: "They're / Their / There", q: 'My cousins live in London. _____ house is very big.', opts: ["They're", "He's", 'Their', 'There is'], ans: 2, exp: 'Use the possessive adjective "Their" before the noun "house".' },
+      { id: 82, s: 5, skill: 'Everyday Phrases', q: "Caller: 'How do you spell your name?' — Sara: '_____'", opts: ['S-A-R-A.', "I'm fine, thanks.", "It's three o'clock.", 'I live in London.'], ans: 0, exp: '"How do you spell...?" asks for the letters of the word one by one.' },
+
+      // SECTION 6 (Q83-Q88)
+      { id: 83, s: 6, skill: 'Word Order', q: "Put the words in the correct order: brother's / my / doctor / a", opts: ["My brother's a doctor.", "My a doctor brother's.", "Doctor my brother's a.", "Brother's my a doctor."], ans: 0, exp: "Correct order: Subject (My brother) + verb ('s = is) + article + noun (a doctor)." },
+      { id: 84, s: 6, skill: 'Capitalization & Punctuation', q: 'Choose the sentence with correct CAPITAL LETTERS and punctuation:', opts: ['i live in a nice flat in london.', 'i Live in A nice Flat in london.', 'I live in a nice flat in London?', 'I live in a nice flat in London.'], ans: 3, exp: 'Always capitalize "I" and city names ("London"), and end a normal statement with a full stop (.).' },
+      { id: 85, s: 6, skill: 'Question Word Order', q: 'Put the words in the correct order: do / what / have / for / breakfast / you', opts: ['What you do have for breakfast?', 'Do what you have for breakfast?', 'What do you have for breakfast?', 'You have what for breakfast do?'], ans: 2, exp: 'Wh-question order: Question word (What) + auxiliary (do) + subject (you) + main verb (have) + rest (for breakfast)?' },
+      { id: 86, s: 6, skill: 'Question Word Order', q: 'Put the words in the correct order: speak / do / turkish / you', opts: ['Speak you do Turkish?', 'You do speak Turkish?', 'Do you speak Turkish?', 'Do Turkish you speak?'], ans: 2, exp: 'Yes/No question order: Auxiliary (Do) + subject (you) + base verb (speak) + object (Turkish)? Also capitalize languages ("Turkish").' },
+      { id: 87, s: 6, skill: 'Sentence Accuracy', q: 'Choose the CORRECT sentence:', opts: ['He goes never out on mondays.', 'He never goes out on Mondays.', 'He never go out on Mondays.', 'He never goes out in Mondays.'], ans: 1, exp: 'Put "never" BEFORE the verb ("goes"), add -s for "He", use "on" with days, and capitalize "Mondays".' },
+      { id: 88, s: 6, skill: 'Sentence Accuracy', q: 'Choose the CORRECT sentence:', opts: ['She get up at 7.00 on the morning.', 'She gets up at 7.00 in the morning.', 'She gets up in 7.00 at the morning.', 'She getting up at 7.00 in the morning.'], ans: 1, exp: 'Use "gets" after "She", "at" for clock times ("at 7.00"), and "in" for parts of the day ("in the morning").' },
+
+      // SECTION 7 (Q89-Q100)
+      { id: 89, s: 7, passage: 'A', evidence: 'She’s a doctor.', skill: 'Reading Passage A', q: "What is Fatima's job?", opts: ['She is a bank manager.', 'She is a nurse.', 'She is a doctor.', 'She is a teacher.'], ans: 2, exp: 'Passage A says: "She’s a doctor." (Her husband Adel is the bank manager.)' },
+      { id: 90, s: 7, passage: 'A', evidence: 'Adel’s office is in the centre of town, too.', skill: 'Reading Passage A', q: "Where is Adel's office?", opts: ['In the centre of town.', 'At Camden High School.', 'Near Manchester.', 'In Dundee.'], ans: 0, exp: 'Passage A says: "Adel’s office is in the centre of town, too."' },
+      { id: 91, s: 7, passage: 'A', evidence: 'Talal is 19.', skill: 'Reading Passage A', q: 'How old is Talal?', opts: ['15', '16', '14', '19'], ans: 3, exp: 'Passage A says: "Talal is 19." (Rasha is 15.)' },
+      { id: 92, s: 7, passage: 'B', evidence: 'I have a small hotel in the town of Galway.', skill: 'Reading Passage B', q: "Where is the family's small hotel?", opts: ['In Galway, Ireland.', 'In London, England.', 'In Dundee, Scotland.', 'In Manchester, England.'], ans: 0, exp: 'Passage B says: "We’re from Ireland. I have a small hotel in the town of Galway."' },
+      { id: 93, s: 7, passage: 'B', evidence: 'Our son Conor is only 13. He’s still at school.', skill: 'Reading Passage B', q: 'Who is still at school?', opts: ['Shona', 'Conor', 'Donny', 'Paul'], ans: 1, exp: 'Passage B says: "Our son Conor is only 13. He’s still at school." (Paul and Donny are university students.)' },
+      { id: 94, s: 7, passage: 'B', evidence: 'They have two children, a son and a daughter.', skill: 'Reading Passage B', q: 'How many children do Annie and Jim have?', opts: ['Four children.', 'Three sons.', 'Two (a son and a daughter).', 'One son.'], ans: 2, exp: 'Passage B says: "They have two children, a son and a daughter."' },
+      { id: 95, s: 7, passage: 'C', evidence: 'a great flatmate. Her name is Valerie', skill: 'Reading Passage C', q: 'Who is Valerie?', opts: ["Toni's sister.", "Toni's mother.", "Toni's teacher.", "Toni's flatmate."], ans: 3, exp: 'Paragraph a says: "She has a lot of friends and a great flatmate. Her name is Valerie..."' },
+      { id: 96, s: 7, passage: 'C', evidence: 'Her parents have a house in a village near Manchester.', skill: 'Reading Passage C', q: "Where do Toni's parents live?", opts: ['In Dundee, Scotland.', 'In Galway, Ireland.', 'In a village near Manchester.', 'In a flat in London.'], ans: 2, exp: 'Paragraph b says: "Her parents have a house in a village near Manchester."' },
+      { id: 97, s: 7, passage: 'C', evidence: 'She and her brother, Mark, are big Manchester United fans.', skill: 'Reading Passage C', q: 'What do Toni and her brother Mark both like?', opts: ['Manchester United (football).', 'Cooking Italian food.', 'Anna Sui clothes.', 'Working in a bank.'], ans: 0, exp: 'Paragraph d says: "She also likes football. She and her brother, Mark, are big Manchester United fans."' },
+      { id: 98, s: 7, passage: 'D', evidence: 'I have a very small flat near the centre.', skill: 'Reading Passage D', q: 'Where does Colin live now?', opts: ['In a very small flat in London.', 'In a hotel in Italy.', 'In a big house in Dundee.', 'In an apartment in Galway.'], ans: 0, exp: 'Passage D says: "...now I live and work in London. I have a very small flat near the centre."' },
+      { id: 99, s: 7, passage: 'D', evidence: 'but I don’t speak Italian.', skill: 'Reading Passage D', q: 'What does Colin say about the Italian language?', opts: ['He studies Italian at university.', 'He speaks Italian very well.', 'He speaks Italian and Spanish.', "He doesn't speak Italian."], ans: 3, exp: 'Passage D says: "I speak two languages – Spanish and French – but I don’t speak Italian."' },
+      { id: 100, s: 7, passage: 'D', evidence: 'I want to be an engineer.', skill: 'Reading Passage D', q: 'What job does Colin want in the future?', opts: ['A waiter.', 'An engineer.', 'An accountant.', 'A bank manager.'], ans: 1, exp: 'Passage D says: "I want to be an engineer."' }
+    ];
+
+    /* ============================================================
+     * APPLICATION STATE
+     * ============================================================ */
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+    let state = {
+      answers: {},       // { [qId]: { selected: number, revealed: boolean } }
+      view: 'overview',  // 'overview' | 'all' | 'missed' | 1..7
+      mode: 'card',      // 'card' | 'list'
+      cardIndex: 0,      // index within current filtered question list
+      soundEnabled: false
+    };
+
+    /* ============================================================
+     * SAFE LOCALSTORAGE HELPERS
+     * ============================================================ */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.answers = parsed.answers || {};
+            state.view = parsed.view || 'overview';
+            state.mode = parsed.mode === 'list' ? 'list' : 'card';
+            state.cardIndex = Number.isInteger(parsed.cardIndex) ? parsed.cardIndex : 0;
+            state.soundEnabled = !!parsed.soundEnabled;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors safely
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors safely
+      }
+    }
+
+    /* ============================================================
+     * WEB AUDIO SUBTLE FEEDBACK CHIME (No external files)
+     * ============================================================ */
+    function playFeedbackTone(isCorrect) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        if (isCorrect) {
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.setValueAtTime(220, now + 0.1);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {
+        // Silent fallback
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateSoundUI();
+      if (state.soundEnabled) playFeedbackTone(true);
+    }
+
+    function updateSoundUI() {
+      document.querySelectorAll('.sound-icon').forEach(el => {
+        el.textContent = state.soundEnabled ? '🔊' : '🔇';
+      });
+      document.querySelectorAll('.sound-label').forEach(el => {
+        el.textContent = state.soundEnabled ? 'Sound On' : 'Muted';
+      });
+    }
+
+    /* ============================================================
+     * TEXT-TO-SPEECH (WEB SPEECH API)
+     * ============================================================ */
+    function speakText(text) {
+      if (!canSpeak) return;
+      try {
+        window.speechSynthesis.cancel();
+        // Clean blanks for natural reading
+        const clean = text.replace(/_____/g, 'blank').replace(/•/g, '');
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'en-GB';
+        utter.rate = 0.9; // Clear, comfortable pace for A1 learners
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech errors
+      }
+    }
+
+    /* ============================================================
+     * INLINE SVG ANALOG CLOCK GENERATOR
+     * ============================================================ */
+    function renderClockSVG(clockKey, sizeClass = 'w-44 h-44', showLabel = true) {
+      const c = CLOCKS[clockKey];
+      if (!c) return '';
+
+      let ticks = '';
+      for (let i = 0; i < 60; i++) {
+        const angle = i * 6;
+        const isMajor = i % 5 === 0;
+        const y1 = isMajor ? 18 : 20;
+        const y2 = isMajor ? 28 : 25;
+        const sw = isMajor ? 3 : 1.4;
+        const col = isMajor ? '#1B365D' : '#94A3B8';
+        ticks += `<line x1="110" y1="${y1}" x2="110" y2="${y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" transform="rotate(${angle} 110 110)" />`;
+      }
+
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const rad = ((n * 30) - 90) * (Math.PI / 180);
+        const r = 68;
+        const x = (110 + r * Math.cos(rad)).toFixed(1);
+        const y = (110 + r * Math.sin(rad) + 6).toFixed(1);
+        nums += `<text x="${x}" y="${y}" text-anchor="middle" fill="#1B365D" font-size="16" font-weight="700" font-family="Inter, sans-serif">${n}</text>`;
+      }
+
+      return `
+        <div class="inline-flex flex-col items-center">
+          <svg viewBox="0 0 220 220" class="${sizeClass} drop-shadow-sm" role="img" aria-label="${c.label}">
+            <!-- Outer Navy Ring -->
+            <circle cx="110" cy="110" r="104" fill="#FFFFFF" stroke="#1B365D" stroke-width="10" />
+            <!-- Inner Gold Ring -->
+            <circle cx="110" cy="110" r="95" fill="none" stroke="#C49A2B" stroke-width="3" />
+            <!-- Minute Ticks -->
+            ${ticks}
+            <!-- Numbers 1-12 -->
+            ${nums}
+            <!-- Hour Hand (Navy, shorter & thicker) -->
+            <line x1="110" y1="110" x2="110" y2="62" stroke="#1B365D" stroke-width="7.5" stroke-linecap="round" transform="rotate(${c.hourAngle} 110 110)" />
+            <!-- Minute Hand (Teal, longer & slimmer) -->
+            <line x1="110" y1="110" x2="110" y2="38" stroke="#2A7B7B" stroke-width="4.5" stroke-linecap="round" transform="rotate(${c.minAngle} 110 110)" />
+            <!-- Gold Center Cap -->
+            <circle cx="110" cy="110" r="7.5" fill="#C49A2B" stroke="#1B365D" stroke-width="2" />
+          </svg>
+          ${showLabel ? `<span class="mt-2 px-3 py-1 rounded-full bg-navy text-white text-xs font-bold tracking-wide shadow-sm">${c.label}</span>` : ''}
+        </div>
+      `;
+    }
+
+    /* ============================================================
+     * STATS & FILTER HELPERS
+     * ============================================================ */
+    function getStats() {
+      let answered = 0;
+      let correct = 0;
+      const bySection = {};
+      SECTIONS.forEach(s => {
+        bySection[s.id] = { answered: 0, correct: 0, total: s.marks };
+      });
+
+      QUESTIONS.forEach(q => {
+        const rec = state.answers[q.id];
+        if (rec && rec.selected !== null && rec.selected !== undefined) {
+          answered++;
+          bySection[q.s].answered++;
+          if (rec.selected === q.ans) {
+            correct++;
+            bySection[q.s].correct++;
+          }
+        }
+      });
+
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { answered, correct, total: QUESTIONS.length, accuracy, bySection };
+    }
+
+    function getFilteredQuestions() {
+      if (state.view === 'all') return QUESTIONS;
+      if (state.view === 'missed') {
+        return QUESTIONS.filter(q => {
+          const rec = state.answers[q.id];
+          return rec && rec.selected !== null && rec.selected !== undefined && rec.selected !== q.ans;
+        });
+      }
+      if (typeof state.view === 'number') {
+        return QUESTIONS.filter(q => q.s === state.view);
+      }
+      return QUESTIONS;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ============================================================
+     * RENDERING: HEADER, OVERVIEW, AND NAVIGATION
+     * ============================================================ */
+    function updateHeaderAndOverview() {
+      const stats = getStats();
+      const pct = Math.round((stats.answered / stats.total) * 100);
+
+      document.getElementById('hdr-answered').textContent = `Answered: ${stats.answered} / ${stats.total}`;
+      document.getElementById('hdr-pct').textContent = `${pct}%`;
+      document.getElementById('hdr-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hdr-score').textContent = `Correct: ${stats.correct}`;
+      document.getElementById('hdr-accuracy').textContent = `Accuracy: ${stats.accuracy}%`;
+
+      // Continue CTA on home banner
+      const btnCont = document.getElementById('btn-cta-continue');
+      if (stats.answered > 0) {
+        btnCont.classList.remove('hidden');
+      } else {
+        btnCont.classList.add('hidden');
+      }
+
+      // Overview table
+      const tbody = document.getElementById('overview-table-body');
+      tbody.innerHTML = SECTIONS.map(sec => {
+        const sStat = stats.bySection[sec.id];
+        const donePct = Math.round((sStat.answered / sStat.total) * 100);
+        return `
+          <tr onclick="startPractice(${sec.id})" class="hover:bg-teal-light/40 cursor-pointer transition">
+            <td class="py-3 px-4 font-bold text-navy whitespace-nowrap">Section ${sec.id}</td>
+            <td class="py-3 px-4 text-slate-700">${escapeHTML(sec.shortTitle)} <span class="hidden sm:inline text-slate-400">— ${escapeHTML(sec.title.split('—')[1] || '')}</span></td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${sec.units}</td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${sec.range}</td>
+            <td class="py-3 px-4 text-center font-semibold text-navy">${sec.marks}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-2">
+                <span class="text-xs font-bold ${sStat.answered > 0 ? 'text-teal' : 'text-slate-400'}">${sStat.correct}/${sStat.total}</span>
+                <div class="w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden hidden sm:block">
+                  <div class="h-full bg-ok" style="width:${donePct}%"></div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('overview-total-progress').textContent = `${stats.correct} / 100`;
+    }
+
+    function renderSectionNavPills() {
+      const stats = getStats();
+      const missedCount = QUESTIONS.filter(q => {
+        const r = state.answers[q.id];
+        return r && r.selected !== null && r.selected !== undefined && r.selected !== q.ans;
+      }).length;
+
+      const pillsContainer = document.getElementById('section-nav-pills');
+      const isAll = state.view === 'all';
+      const isMissed = state.view === 'missed';
+
+      let html = `
+        <button onclick="startPractice('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border ${isAll ? 'bg-navy text-white border-navy shadow-sm' : 'bg-slate-50 text-navy border-slate-200 hover:bg-slate-100'}">
+          <span>All</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] ${isAll ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${stats.correct}/100</span>
+        </button>
+      `;
+
+      SECTIONS.forEach(sec => {
+        const active = state.view === sec.id;
+        const st = stats.bySection[sec.id];
+        html += `
+          <button onclick="startPractice(${sec.id})" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border ${active ? 'bg-navy text-white border-navy shadow-sm' : 'bg-slate-50 text-navy border-slate-200 hover:bg-slate-100'}">
+            <span>${sec.short}</span>
+            <span class="hidden md:inline font-medium opacity-85">${sec.shortTitle}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${st.correct}/${st.total}</span>
+          </button>
+        `;
+      });
+
+      html += `
+        <button onclick="startPractice('missed')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border ${isMissed ? 'bg-bad text-white border-bad shadow-sm' : 'bg-bad-bg text-bad border-bad/20 hover:bg-red-100'}">
+          <span>Missed</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] ${isMissed ? 'bg-white/25 text-white' : 'bg-white text-bad'}">${missedCount}</span>
+        </button>
+      `;
+
+      pillsContainer.innerHTML = html;
+    }
+
+    function renderActiveView() {
+      const overviewEl = document.getElementById('overview-view');
+      const quizEl = document.getElementById('quiz-view');
+
+      updateHeaderAndOverview();
+
+      if (state.view === 'overview') {
+        overviewEl.classList.remove('hidden');
+        quizEl.classList.add('hidden');
+        return;
+      }
+
+      overviewEl.classList.add('hidden');
+      quizEl.classList.remove('hidden');
+
+      renderSectionNavPills();
+
+      // Header text for active view
+      const titleEl = document.getElementById('active-section-title');
+      const metaEl = document.getElementById('active-section-meta');
+      const dirEl = document.getElementById('active-section-dir');
+
+      if (state.view === 'all') {
+        titleEl.textContent = 'All Questions (Sections 1–7)';
+        metaEl.textContent = 'Q1–Q100 • 100 Marks';
+        dirEl.textContent = 'Choose the ONE best answer (A, B, C, or D) for each question.';
+      } else if (state.view === 'missed') {
+        titleEl.textContent = 'Missed Questions Review';
+        metaEl.textContent = 'Review & Retry';
+        dirEl.textContent = 'Focus on the questions you got wrong. Click "Try Again" or choose a new option.';
+      } else {
+        const sec = SECTIONS.find(s => s.id === state.view);
+        titleEl.textContent = sec.title;
+        metaEl.textContent = `${sec.units} • ${sec.range} • ${sec.marks} Marks`;
+        dirEl.textContent = sec.directions;
+      }
+
+      // Clock gallery banner in Section 5
+      const clockBanner = document.getElementById('clock-gallery-banner');
+      if (state.view === 5) {
+        clockBanner.classList.remove('hidden');
+        document.getElementById('clock-gallery-grid').innerHTML = Object.keys(CLOCKS)
+          .map(k => `<button onclick="jumpToQuestionId(${CLOCKS[k].qId})" class="p-2.5 rounded-xl bg-canvas hover:bg-teal-light/60 border border-slate-200 transition flex flex-col items-center">${renderClockSVG(k, 'w-24 h-24 sm:w-28 sm:h-28', true)}</button>`)
+          .join('');
+      } else {
+        clockBanner.classList.add('hidden');
+      }
+
+      // Mode toggle styles
+      const cardBtn = document.getElementById('mode-card-btn');
+      const listBtn = document.getElementById('mode-list-btn');
+      if (state.mode === 'card') {
+        cardBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-navy text-white shadow-sm';
+        listBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy';
+      } else {
+        listBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-navy text-white shadow-sm';
+        cardBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy';
+      }
+
+      const filtered = getFilteredQuestions();
+      const emptyEl = document.getElementById('missed-empty-state');
+      const cardCont = document.getElementById('card-mode-container');
+      const listCont = document.getElementById('list-mode-container');
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardCont.classList.add('hidden');
+        listCont.classList.add('hidden');
+        return;
+      } else {
+        emptyEl.classList.add('hidden');
+      }
+
+      if (state.cardIndex >= filtered.length) state.cardIndex = filtered.length - 1;
+      if (state.cardIndex < 0) state.cardIndex = 0;
+
+      if (state.mode === 'card') {
+        cardCont.classList.remove('hidden');
+        listCont.classList.add('hidden');
+        renderCardMode(filtered);
+      } else {
+        cardCont.classList.add('hidden');
+        listCont.classList.remove('hidden');
+        renderListMode(filtered);
+      }
+    }
+
+    /* ============================================================
+     * RENDERING: PASSAGE CARD WITH EVIDENCE HIGHLIGHTING
+     * ============================================================ */
+    function renderPassageCard(passageKey, activeQuestions) {
+      const p = PASSAGES[passageKey];
+      if (!p) return '';
+
+      // Collect evidence strings for questions in this passage that are answered/revealed
+      const evidences = activeQuestions
+        .filter(q => q.passage === passageKey && q.evidence && state.answers[q.id] && (state.answers[q.id].selected !== null || state.answers[q.id].revealed))
+        .map(q => q.evidence);
+
+      const passageTextForSpeech = p.paragraphs.join(' ');
+
+      const renderedParagraphs = p.paragraphs.map(para => {
+        let html = escapeHTML(para);
+        evidences.forEach(ev => {
+          const escEv = escapeHTML(ev);
+          if (html.includes(escEv)) {
+            html = html.replace(escEv, `<mark class="evidence-mark">${escEv}</mark>`);
+          }
+        });
+        return `<p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">${html}</p>`;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-teal/30 overflow-hidden">
+          <div class="bg-teal-light px-4 sm:px-5 py-3 border-b border-teal/20 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-navy tracking-tight">${p.title}</h3>
+              <p class="text-[11px] font-semibold text-teal">${p.meta}</p>
+            </div>
+            ${canSpeak ? `
+              <button onclick="speakText(${JSON.stringify(passageTextForSpeech).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-xl bg-white hover:bg-teal hover:text-white text-teal border border-teal/30 text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+                <span>🔊</span> Listen
+              </button>
+            ` : ''}
+          </div>
+          <div class="p-4 sm:p-5 space-y-3">
+            ${renderedParagraphs}
+          </div>
+          ${evidences.length > 0 ? `<div class="px-4 sm:px-5 py-2 bg-gold-light/60 border-t border-gold/20 text-[11px] text-navy font-medium">✨ Highlighted sentences show evidence for your answered question(s).</div>` : ''}
+        </div>
+      `;
+    }
+
+    /* ============================================================
+     * RENDERING: SINGLE QUESTION CARD
+     * ============================================================ */
+    function renderQuestionCardHTML(q) {
+      const rec = state.answers[q.id] || { selected: null, revealed: false };
+      const hasAnswered = rec.selected !== null && rec.selected !== undefined;
+      const isCorrect = hasAnswered && rec.selected === q.ans;
+      const isLocked = hasAnswered || rec.revealed;
+
+      const listenBtn = canSpeak ? `
+        <button onclick="speakText(${JSON.stringify(q.q).replace(/"/g, '&quot;')})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-light text-slate-600 hover:text-teal text-xs font-semibold transition flex items-center gap-1 shrink-0" title="Listen to question">
+          <span>🔊</span><span class="hidden sm:inline">Listen</span>
+        </button>
+      ` : '';
+
+      const clockHTML = q.clock ? `
+        <div class="flex justify-center my-4 py-3 bg-canvas rounded-xl border border-slate-100">
+          ${renderClockSVG(q.clock, 'w-44 h-44 sm:w-48 sm:h-48', true)}
+        </div>
+      ` : '';
+
+      const optionsHTML = q.opts.map((opt, idx) => {
+        let btnClass = 'bg-canvas hover:bg-teal-light/50 border-slate-200 text-slate-800 hover:border-teal/50';
+        let badgeClass = 'bg-white border-slate-300 text-navy';
+        let iconHTML = '';
+
+        if (isLocked) {
+          if (idx === q.ans) {
+            btnClass = 'bg-ok-bg border-ok text-ok font-semibold';
+            badgeClass = 'bg-ok border-ok text-white';
+            iconHTML = '<span class="ml-auto text-ok font-extrabold text-base">✓</span>';
+          } else if (hasAnswered && idx === rec.selected && idx !== q.ans) {
+            btnClass = 'bg-bad-bg border-bad text-bad font-semibold';
+            badgeClass = 'bg-bad border-bad text-white';
+            iconHTML = '<span class="ml-auto text-bad font-extrabold text-base">✗</span>';
+          } else {
+            btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            badgeClass = 'bg-slate-100 border-slate-200 text-slate-400';
+          }
+        }
+
+        const optListenBtn = (q.pronounceOpts && canSpeak) ? `
+          <span onclick="event.stopPropagation(); speakText(${JSON.stringify(opt).replace(/"/g, '&quot;')})" class="ml-2 px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal hover:text-teal text-slate-500 text-xs font-medium cursor-pointer shrink-0" title="Listen to '${escapeHTML(opt)}'">🔊</span>
+        ` : '';
+
+        return `
+          <button
+            onclick="selectAnswer(${q.id}, ${idx})"
+            ${isLocked ? 'disabled' : ''}
+            class="w-full text-left p-3 sm:p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${btnClass} ${isLocked ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}"
+          >
+            <span class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 ${badgeClass}">${LETTERS[idx]}</span>
+            <span class="text-sm sm:text-[15px] leading-snug">${escapeHTML(opt)}</span>
+            ${optListenBtn}
+            ${iconHTML}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHTML = '';
+      if (isLocked) {
+        const statusBadge = hasAnswered
+          ? (isCorrect
+              ? '<span class="px-2.5 py-1 rounded-full bg-ok text-white text-xs font-bold">✓ Correct!</span>'
+              : `<span class="px-2.5 py-1 rounded-full bg-bad text-white text-xs font-bold">✗ Not quite — Answer: ${LETTERS[q.ans]}</span>`)
+          : `<span class="px-2.5 py-1 rounded-full bg-navy text-white text-xs font-bold">Answer: ${LETTERS[q.ans]}</span>`;
+
+        const boxBorder = hasAnswered ? (isCorrect ? 'border-ok/30 bg-ok-bg/60' : 'border-bad/30 bg-bad-bg/60') : 'border-slate-300 bg-slate-50';
+
+        feedbackHTML = `
+          <div class="mt-4 p-4 rounded-xl border ${boxBorder} animate-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${statusBadge}
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 text-[11px] font-semibold">${escapeHTML(q.skill)}</span>
+              </div>
+              <button onclick="resetQuestion(${q.id})" class="text-xs font-bold text-navy hover:text-teal underline underline-offset-2 transition">Try Again</button>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${escapeHTML(q.exp)}</p>
+          </div>
+        `;
+      } else {
+        feedbackHTML = `
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">${escapeHTML(q.skill)}</span>
+            <button onclick="revealAnswer(${q.id})" class="text-xs font-semibold text-teal hover:text-teal-dark underline underline-offset-2 transition">Show Answer</button>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="qcard-${q.id}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-navy text-white text-xs font-bold shrink-0 mt-0.5">Q${q.id}</span>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug">${escapeHTML(q.q)}</h3>
+            </div>
+            ${listenBtn}
+          </div>
+          ${clockHTML}
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHTML}
+          </div>
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    /* ============================================================
+     * RENDERING: CARD MODE & LIST MODE
+     * ============================================================ */
+    function renderCardMode(filtered) {
+      const q = filtered[state.cardIndex];
+      const stage = document.getElementById('single-question-stage');
+
+      if (q.passage) {
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+              ${renderPassageCard(q.passage, [q])}
+            </div>
+            <div class="lg:col-span-7">
+              ${renderQuestionCardHTML(q)}
+            </div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `<div class="max-w-3xl mx-auto w-full">${renderQuestionCardHTML(q)}</div>`;
+      }
+
+      document.getElementById('card-counter').textContent = `Question ${state.cardIndex + 1} of ${filtered.length}`;
+      document.getElementById('btn-prev-q').disabled = state.cardIndex === 0;
+      document.getElementById('btn-next-q').disabled = state.cardIndex === filtered.length - 1;
+
+      // Render jump palette
+      const palette = document.getElementById('jump-palette');
+      palette.innerHTML = filtered.map((item, idx) => {
+        const rec = state.answers[item.id];
+        let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (rec && rec.selected !== null && rec.selected !== undefined) {
+          cls = rec.selected === item.ans
+            ? 'bg-ok text-white border-ok'
+            : 'bg-bad text-white border-bad';
+        }
+        const ring = idx === state.cardIndex ? 'ring-2 ring-navy ring-offset-1 font-extrabold' : 'font-semibold';
+        return `<button onclick="goToCardIndex(${idx})" class="w-8 h-8 rounded-lg border text-xs transition ${cls} ${ring}">${item.id}</button>`;
+      }).join('');
+    }
+
+    function renderListMode(filtered) {
+      const container = document.getElementById('list-mode-container');
+      let html = '';
+
+      // Group reading questions (Section 7) by passage
+      let i = 0;
+      while (i < filtered.length) {
+        const q = filtered[i];
+        if (q.passage) {
+          const pKey = q.passage;
+          const group = [];
+          while (i < filtered.length && filtered[i].passage === pKey) {
+            group.push(filtered[i]);
+            i++;
+          }
+          html += `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start pt-2">
+              <div class="lg:col-span-5 lg:sticky lg:top-24">
+                ${renderPassageCard(pKey, group)}
+              </div>
+              <div class="lg:col-span-7 space-y-4">
+                ${group.map(gq => renderQuestionCardHTML(gq)).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          html += renderQuestionCardHTML(q);
+          i++;
+        }
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* ============================================================
+     * USER ACTIONS
+     * ============================================================ */
+    function startPractice(view) {
+      state.view = view;
+      state.cardIndex = 0;
+      saveState();
+      renderActiveView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function continuePractice() {
+      const firstUnanswered = QUESTIONS.findIndex(q => !state.answers[q.id] || state.answers[q.id].selected === null);
+      state.view = 'all';
+      state.mode = 'card';
+      state.cardIndex = firstUnanswered >= 0 ? firstUnanswered : 0;
+      saveState();
+      renderActiveView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      renderActiveView();
+    }
+
+    function navigateCard(delta) {
+      const filtered = getFilteredQuestions();
+      const next = state.cardIndex + delta;
+      if (next >= 0 && next < filtered.length) {
+        state.cardIndex = next;
+        saveState();
+        renderActiveView();
+      }
+    }
+
+    function goToCardIndex(idx) {
+      state.cardIndex = idx;
+      saveState();
+      renderActiveView();
+    }
+
+    function jumpToQuestionId(qId) {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(q => q.id === qId);
+      if (idx >= 0) {
+        if (state.mode === 'card') {
+          state.cardIndex = idx;
+          saveState();
+          renderActiveView();
+        } else {
+          const el = document.getElementById(`qcard-${qId}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function selectAnswer(qId, optIdx) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      state.answers[qId] = { selected: optIdx, revealed: false };
+      saveState();
+      playFeedbackTone(optIdx === q.ans);
+      renderActiveView();
+    }
+
+    function revealAnswer(qId) {
+      state.answers[qId] = { selected: null, revealed: true };
+      saveState();
+      renderActiveView();
+    }
+
+    function resetQuestion(qId) {
+      delete state.answers[qId];
+      saveState();
+      renderActiveView();
+    }
+
+    /* ============================================================
+     * MODALS: STUDY TIPS, RESULTS SUMMARY, RESET
+     * ============================================================ */
+    function openStudyTips() {
+      document.getElementById('study-tips-modal').classList.remove('hidden');
+    }
+
+    function openResultsModal() {
+      const stats = getStats();
+      document.getElementById('res-total-score').innerHTML = `${stats.correct}<span class="text-sm sm:text-base font-semibold text-slate-400"> / 100</span>`;
+      document.getElementById('res-accuracy').textContent = `${stats.accuracy}%`;
+      document.getElementById('res-answered').innerHTML = `${stats.answered}<span class="text-sm sm:text-base font-semibold text-teal/70"> / 100</span>`;
+
+      const msgBox = document.getElementById('res-message-box');
+      if (stats.answered === 0) {
+        msgBox.textContent = 'Start answering questions to see your CEFR A1 feedback here!';
+      } else if (stats.accuracy >= 85) {
+        msgBox.textContent = 'Excellent work! Your CEFR A1 English is very strong across Units 4–6. Keep reviewing any missed items!';
+      } else if (stats.accuracy >= 70) {
+        msgBox.textContent = 'Good job! You know a lot of the A1 grammar and vocabulary. Review the Study Tips for any tricky sections.';
+      } else if (stats.accuracy >= 50) {
+        msgBox.textContent = 'Nice effort! You are making steady progress. Try practicing one section at a time and reading each explanation.';
+      } else {
+        msgBox.textContent = 'Keep going! Practice makes perfect at A1 level. Use the "Listen" button and Study Tips to help you learn.';
+      }
+
+      const listEl = document.getElementById('res-sections-list');
+      listEl.innerHTML = SECTIONS.map(sec => {
+        const sStat = stats.bySection[sec.id];
+        const pct = Math.round((sStat.correct / sStat.total) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-canvas border border-slate-200">
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <span class="font-bold text-navy">${sec.short}: ${escapeHTML(sec.shortTitle)}</span>
+              <span class="font-bold text-teal">${sStat.correct} / ${sStat.total} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-ok rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('results-modal').classList.remove('hidden');
+    }
+
+    function retryMissedFromModal() {
+      closeModal('results-modal');
+      startPractice('missed');
+    }
+
+    function confirmResetAll() {
+      document.getElementById('confirm-reset-modal').classList.remove('hidden');
+    }
+
+    function executeResetAll() {
+      state.answers = {};
+      state.cardIndex = 0;
+      saveState();
+      closeModal('confirm-reset-modal');
+      closeModal('results-modal');
+      renderActiveView();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* ============================================================
+     * KEYBOARD SHORTCUTS (Card Mode)
+     * ============================================================ */
+    document.addEventListener('keydown', e => {
+      // Ignore if modal is open or user is typing in an input
+      const anyModalOpen = !document.getElementById('study-tips-modal').classList.contains('hidden') ||
+                           !document.getElementById('results-modal').classList.contains('hidden') ||
+                           !document.getElementById('confirm-reset-modal').classList.contains('hidden');
+      if (anyModalOpen) {
+        if (e.key === 'Escape') {
+          closeModal('study-tips-modal');
+          closeModal('results-modal');
+          closeModal('confirm-reset-modal');
+        }
+        return;
+      }
+
+      if (state.view === 'overview' || state.mode !== 'card') return;
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+
+      if (e.key === 'ArrowRight') {
+        navigateCard(1);
+      } else if (e.key === 'ArrowLeft') {
+        navigateCard(-1);
+      } else {
+        const idx = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
+        if (idx >= 0) {
+          const q = filtered[state.cardIndex];
+          const rec = state.answers[q.id];
+          if (!rec || (rec.selected === null && !rec.revealed)) {
+            selectAnswer(q.id, idx);
+          }
+        }
+      }
+    });
+
+    /* ============================================================
+     * INITIALIZATION
+     * ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateSoundUI();
+
+      // Header home button
+      document.getElementById('btn-home').addEventListener('click', () => {
+        state.view = 'overview';
+        saveState();
+        renderActiveView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Sound toggles
+      document.getElementById('btn-sound-desktop').addEventListener('click', toggleSound);
+      document.getElementById('btn-sound-mobile').addEventListener('click', toggleSound);
+
+      // Decorative Clock A in Hero
+      const heroClock = document.getElementById('hero-clock-preview');
+      if (heroClock) {
+        heroClock.innerHTML = renderClockSVG('A', 'w-28 h-28', false);
+      }
+
+      // Close modals on backdrop click
+      ['study-tips-modal', 'results-modal', 'confirm-reset-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', e => {
+          if (e.target === el) closeModal(id);
+        });
+      });
+
+      renderActiveView();
+    });
+  </script>
+</body>
+</html>
